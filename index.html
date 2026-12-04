@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hostel Wi‑Fi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Caveat:wght@600;700&display=swap">
+<style>
+:root{--ink:#3a1240;--sub:#7a4b86;--card:rgba(255,255,255,.6);--line:rgba(255,255,255,.9);--tile:#fff;--edge:#e7c6ff;--g:linear-gradient(120deg,#ffc1da,#d4c1ff,#b3e5ff,#ffe0b8);--rose:#ff4f9a;--roseD:#c22a6f;--green:#34c47c;--greenD:#1e8f58;--tear:rgba(56,189,248,.85);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#ffeaf5;--sub:#d7b3e8;--card:rgba(40,16,58,.65);--line:rgba(255,255,255,.18);--tile:#4a2368;--edge:#2b1040;--g:linear-gradient(120deg,#3b1055,#1d2a6b,#0f4c6b,#4a1a4f)}}
+:root[data-theme="dark"]{--ink:#ffeaf5;--sub:#d7b3e8;--card:rgba(40,16,58,.65);--line:rgba(255,255,255,.18);--tile:#4a2368;--edge:#2b1040;--g:linear-gradient(120deg,#3b1055,#1d2a6b,#0f4c6b,#4a1a4f)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--g);background-size:300% 300%;animation:bg 20s ease infinite;color:var(--ink);font-family:"Fredoka","Trebuchet MS",sans-serif;display:grid;place-items:center;padding:12px;user-select:none;-webkit-user-select:none;overflow:hidden}
+@keyframes bg{50%{background-position:100% 50%}}
+.fl{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.fl i{position:absolute;bottom:-40px;font-style:normal;font-size:26px;opacity:.55;animation:up 14s linear infinite}
+@keyframes up{to{transform:translateY(-110vh) rotate(40deg)}}
+.card{position:relative;z-index:1;width:100%;max-width:660px;padding:24px 22px 22px;text-align:center;border-radius:36px;background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1.5px solid var(--line);box-shadow:0 24px 60px rgba(160,60,180,.25)}
+.hd{display:flex;align-items:center;justify-content:center;gap:12px}
+.wf{width:46px;height:46px}
+.wf path{animation:arc 1.8s infinite}
+.wf path:nth-child(2){animation-delay:.2s}.wf path:nth-child(1){animation-delay:.4s}
+@keyframes arc{0%,100%{opacity:.25}40%{opacity:1}}
+h1{font-size:2.4rem;margin:0;font-weight:700;letter-spacing:-.5px}
+.sub{margin:2px 0 0;color:var(--sub)}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 16px}
+.chip{background:var(--tile);padding:5px 14px;border-radius:999px;font-size:.85rem;color:var(--sub)}
+#st{color:var(--rose);font-weight:600}
+.digits{display:flex;gap:12px;justify-content:center}
+.d{width:72px;height:92px;background:var(--tile);border-radius:22px;border-bottom:7px solid var(--edge);font:700 2.7rem "Fredoka",sans-serif;display:grid;place-items:center;cursor:context-menu;box-shadow:0 8px 18px rgba(180,80,200,.2);transition:transform .12s}
+.d:hover{transform:translateY(-3px)}
+.d.pop{animation:pop .2s}
+@keyframes pop{50%{transform:translateY(-10px) scale(1.1) rotate(-3deg)}}
+.hint{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.85rem;color:var(--sub);margin:12px 0 4px}
+.stage{position:relative;height:300px;margin-top:8px;border-radius:26px;border:2px solid var(--line);background:radial-gradient(var(--edge) 1.5px,transparent 1.6px) 0 0/22px 22px}
+.ch{position:absolute;transition:left .5s cubic-bezier(.3,1.5,.5,1),top .5s cubic-bezier(.3,1.5,.5,1),transform .5s,opacity .6s}
+.ch.fast{transition:left .18s,top .18s,transform .18s}
+.ch.static{position:relative;display:inline-block;margin:74px 0 8px}
+.login{--bc:var(--rose);--d:var(--roseD);--c:var(--rose)}
+.back{--bc:var(--green);--d:var(--greenD);--c:var(--green)}
+.btn{border:0;color:#fff;background:var(--c);font:700 1.1rem "Fredoka",sans-serif;border-radius:26px;padding:10px 24px 12px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;box-shadow:0 6px 0 var(--d)}
+.back .btn{font-size:.95rem;padding:8px 18px 10px}
+.btn.go{position:static;margin:10px auto 0;flex-direction:row;padding:12px 28px}
+.eyes{display:flex;gap:8px}
+.eyes i{width:15px;height:15px;border-radius:50%;background:#fff;position:relative;overflow:hidden;display:block}
+.eyes b{position:absolute;width:7px;height:7px;border-radius:50%;background:#2a1030;left:4px;top:4px}
+.mouth{width:16px;height:8px;border-bottom:3px solid #fff;border-radius:0 0 16px 16px}
+.scared .mouth{width:10px;height:10px;border:3px solid #fff;border-radius:50%}
+.sad .mouth{border-bottom:0;border-top:3px solid #fff;border-radius:16px 16px 0 0;margin-top:3px}
+.mad .mouth{height:0;border-radius:0;width:18px}
+.mad .eyes i::before{content:"";position:absolute;left:-2px;right:-2px;top:-3px;height:9px;background:var(--c);transform:rotate(20deg)}
+.mad .eyes i:last-child::before{transform:rotate(-20deg)}
+.mad .btn{animation:shake .12s infinite}
+@keyframes shake{50%{transform:translateX(4px)}}
+.out{opacity:0;transform:scale(0) rotate(240deg)!important;pointer-events:none}
+.bub{position:absolute;left:50%;bottom:calc(100% + 14px);width:max-content;max-width:190px;text-align:center;background:#fff;color:#3a1240;font:700 1.2rem/1.1 "Caveat","Comic Sans MS",cursive;padding:8px 14px;border-radius:18px;border:2.5px solid var(--bc);box-shadow:0 6px 14px rgba(0,0,0,.12);opacity:0;transform:translateX(-50%) scale(.5);transform-origin:50% 100%;transition:.2s;pointer-events:none;z-index:5}
+.bub.on{opacity:1;transform:translateX(-50%) scale(1)}
+.bub::after{content:"";position:absolute;left:50%;top:100%;margin-left:-8px;border:8px solid transparent;border-top-color:var(--bc)}
+.bub.dn{bottom:auto;top:calc(100% + 18px)}
+.bub.dn::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--bc)}
+.water{position:fixed;left:0;right:0;bottom:0;height:0;background:linear-gradient(var(--tear),#2a8fd6);z-index:10;pointer-events:none}
+.water::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px;background:radial-gradient(circle at 14px 14px,var(--tear) 13px,transparent 14px) 0 0/28px 14px repeat-x;animation:wave 1.4s linear infinite}
+@keyframes wave{to{background-position-x:28px}}
+.drop{position:fixed;width:9px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#8fd3ff;z-index:40;pointer-events:none;animation:fall .7s ease-in forwards}
+@keyframes fall{to{transform:translateY(70px);opacity:0}}
+.won h2{margin:0;font-size:1.8rem}
+.won p{color:var(--sub);margin:6px 0}
+.won svg{width:90px;height:90px}
+body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ctext y='22' font-size='22'%3E💖%3C/text%3E%3C/svg%3E") 4 4,auto}
+.login .btn{animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.eyes i{animation:blink 4s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.card.shake{animation:cs .35s}
+@keyframes cs{20%{transform:translate(-8px,3px) rotate(-.8deg)}40%{transform:translate(8px,-3px) rotate(.8deg)}60%{transform:translate(-5px,2px)}80%{transform:translate(4px,-2px)}}
+.bonk{position:absolute;z-index:6;font:700 2rem "Fredoka",sans-serif;color:#ffd23f;-webkit-text-stroke:2px #c22a6f;pointer-events:none;animation:bonk .7s forwards}
+@keyframes bonk{0%{transform:scale(.2) rotate(-20deg);opacity:1}40%{transform:scale(1.4) rotate(8deg)}100%{transform:scale(1) translateY(-30px);opacity:0}}
+.spark{position:fixed;font-size:14px;pointer-events:none;z-index:60;animation:sp .9s forwards}
+@keyframes sp{to{transform:translateY(24px) scale(.3);opacity:0}}
+.fish{position:fixed;left:-60px;font-size:28px;z-index:12;pointer-events:none;animation:swim 5s linear forwards}
+@keyframes swim{to{transform:translateX(calc(100vw + 120px))}}
+.conf{position:fixed;left:50%;top:40%;z-index:70;font-size:24px;pointer-events:none;animation:cf 1.6s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+.stam{position:absolute;left:0;right:0;top:calc(100% + 12px);height:6px;border-radius:6px;background:rgba(0,0,0,.18);overflow:hidden}
+.stam i{display:block;height:100%;width:100%;background:var(--green);transition:width .15s}
+.back.tired .btn{filter:saturate(.6)}
+.back.tired::after{content:"💦";position:absolute;right:-18px;top:-6px;font-size:22px;animation:bob 1s ease-in-out infinite}
+.puff{position:absolute;z-index:4;font-size:26px;pointer-events:none;animation:puff .6s forwards}
+@keyframes puff{to{transform:translateY(-20px) scale(1.8);opacity:0}}
+h1 span{display:inline-block;animation:wv 2.4s ease-in-out infinite}
+@keyframes wv{50%{transform:translateY(-6px)}}
+.d:nth-child(1){color:#ff4f9a}.d:nth-child(2){color:#8b5cf6}.d:nth-child(3){color:#0ea5e9}.d:nth-child(4){color:#f59e0b}
+.card{animation:glow 5s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 24px 80px rgba(70,170,255,.5)}}
+.stage{animation:dots 6s linear infinite}
+@keyframes dots{to{background-position:22px 22px}}
+@media (prefers-reduced-motion:reduce){body,.fl i,.wf path,.mad .btn,.water::before{animation:none}}
+</style>
+</head>
+<body>
+<div class="fl">
+<i style="left:6%">💖</i><i style="left:20%;animation-duration:18s;animation-delay:3s">📶</i><i style="left:34%;animation-delay:6s">💧</i><i style="left:48%;animation-duration:16s;animation-delay:1s">💔</i><i style="left:62%;animation-delay:8s">💖</i><i style="left:76%;animation-duration:19s;animation-delay:4s">📶</i><i style="left:90%;animation-delay:9s">💧</i>
+</div>
+<div class="card" id="card">
+  <div class="hd">
+    <svg class="wf" viewBox="0 0 48 48"><g fill="none" stroke="#ff4f9a" stroke-width="4" stroke-linecap="round"><path d="M5 17a28 28 0 0 1 38 0"/><path d="M12 25a18 18 0 0 1 24 0"/><path d="M19 33a8 8 0 0 1 10 0"/></g><circle cx="24" cy="40" r="3.5" fill="#ff4f9a"/></svg>
+    <h1 id="ttl">Hostel Wi‑Fi</h1>
+  </div>
+  <p class="sub">Block B, 5G, and a love triangle</p>
+  <div id="view">
+    <div class="chips"><span class="chip" id="st"></span><span class="chip" id="rd"></span><span class="chip" id="jm"></span></div>
+    <div class="digits" id="digits"></div>
+    <p class="hint"><svg width="18" height="26" viewBox="0 0 18 26"><rect x="1" y="1" width="16" height="24" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 1a8 8 0 0 1 8 8v3H9z" fill="#ff4f9a"/><path d="M9 1v11" stroke="currentColor" stroke-width="2"/></svg>Right‑click everything. Left click is just decoration.</p>
+    <div class="stage" id="stage">
+      <div class="ch back" id="back" data-rc="back"><div class="bub"></div><div class="stam"><i id="sf"></i></div><button class="btn"><span class="eyes"><i><b></b></i><i><b></b></i></span><span class="mouth"></span><span>← Back</span></button></div>
+      <div class="ch login" id="login" data-rc="login"><div class="bub"></div><button class="btn"><span class="eyes"><i><b></b></i><i><b></b></i></span><span class="mouth"></span><span class="lbl">Login</span></button></div>
+    </div>
+  </div>
+</div>
+<div class="water" id="water"></div>
+<script>
+const $=id=>document.getElementById(id);
+const card=$("card"),stage=$("stage"),B=$("back"),L=$("login"),water=$("water");
+const d=[0,0,0,0];
+const CHASE_MS=30000; // seconds of non-stop chasing Back needs, in ms
+let state="chase",pushes=0,round=1,cool=false,mx=0,my=0,lastNag=0,lastSp=0,chase=0,tired=false,pushing=false,lastMove=0,lastFlee=0,milestone=0;
+const st=t=>$("st").textContent="Relationship status: "+t;
+const talk=(c,t,ms=2800)=>{
+  const b=c.querySelector(".bub"),ch=Array.from(t);clearInterval(c._i);b.textContent="";b.classList.add("on");let k=0;c._i=setInterval(()=>{b.textContent+=ch[k++]||"";if(k>=ch.length)clearInterval(c._i)},28);beep(520+Math.random()*200,.04,"square",.03);
+  clearTimeout(c._t);if(ms)c._t=setTimeout(()=>b.classList.remove("on"),ms+t.length*28);
+};
+const pos=(c,x,y,r=0)=>{c.style.left=x+"px";c.style.top=y+"px";c.style.transform="rotate("+r+"deg)";c.x=x;c.y=y};
+
+let AC;
+function beep(f,du=.1,type="sine",v=.06,f2){
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=type;o.frequency.setValueAtTime(f,n);
+  if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+du);
+  g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+du);
+  o.connect(g);g.connect(AC.destination);o.start();o.stop(n+du)}catch(e){}
+}
+function bonk(x,y){
+  const o=document.createElement("div");o.className="bonk";o.textContent=["BONK!","SMACK!","YEET!"][Math.floor(Math.random()*3)];
+  o.style.left=x+"px";o.style.top=y+"px";stage.appendChild(o);setTimeout(()=>o.remove(),800);
+  card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");setTimeout(()=>card.classList.remove("shake"),400);beep(160,.18,"sawtooth",.1,50);
+}
+function fish(surf){
+  const o=document.createElement("i");o.className="fish";o.textContent=["🐟","🐠","🦆","🐡"][Math.floor(Math.random()*4)];
+  o.style.top=(surf+20+Math.random()*(innerHeight-surf-60))+"px";document.body.appendChild(o);setTimeout(()=>o.remove(),5200);
+}
+function confetti(){
+  for(let k=0;k<36;k++){const o=document.createElement("i");o.className="conf";o.textContent=["🎉","💚","✨","💖","📶"][k%5];
+  o.style.setProperty("--x",(Math.random()*800-400)+"px");o.style.setProperty("--y",(Math.random()*700-450)+"px");
+  document.body.appendChild(o);setTimeout(()=>o.remove(),1700)}
+}
+d.forEach((_,i)=>{
+  const t=document.createElement("div");t.className="d";t.textContent="0";t.dataset.rc="tile";t.dataset.i=i;
+  $("digits").appendChild(t);
+});
+const act={
+  tile:(e,t)=>{const i=+t.dataset.i;let n=1;if(Math.random()<.18&&(state==="chase"||state==="sad")){n=2;talk(L,"Oops, my finger slipped! 🙃",1800)}d[i]=(d[i]+n)%10;beep(300+d[i]*70,.09,"triangle");t.textContent=d[i];t.classList.remove("pop");void t.offsetWidth;t.classList.add("pop")},
+  login:()=>{if(state==="chase")push();else if(state==="sad")cry();else if(state==="full")drain()},
+  back:()=>{if(B.classList.contains("out")||(state!=="chase"&&state!=="leaving"))return;if(tired)gotMe();else flee("Nice try! You can’t catch me. 😜")},
+  connect:()=>connect(),
+  bye:()=>location.reload()
+};
+document.addEventListener("contextmenu",e=>{
+  e.preventDefault();
+  const t=e.target.closest("[data-rc]");if(t&&act[t.dataset.rc])act[t.dataset.rc](e,t);
+  else if(L.isConnected&&(state==="chase"||state==="sad")&&Date.now()-lastNag>1800){lastNag=Date.now();talk(L,["Wrong place, bestie. Right‑click something useful 🙄","Ooh, right‑clicking the void? Bold. 😌"][Math.random()<.5?0:1],2000)}
+});
+document.addEventListener("mousedown",e=>{
+  if(e.button!==0||!L.isConnected||(state!=="chase"&&state!=="sad")||Date.now()-lastNag<1800)return;
+  lastNag=Date.now();
+  talk(L,["Left click? Cute. Right click only! 😜","Nope! Right‑click, darling. 💅"][Math.random()<.5?0:1],1700);
+});
+
+function startRound(){
+  state="chase";pushes=0;
+  B.classList.remove("out","mad","fast","tired");chase=0;tired=false;pushing=false;milestone=0;$("sf").style.width="100%";
+  L.className="ch login";L.style.cssText="";
+  L.querySelector(".bub").classList.remove("dn","on");
+  L.querySelector(".lbl").textContent="Login";
+  const W=stage.clientWidth;
+  pos(B,36,160);pos(L,W-L.offsetWidth-36,160);
+  $("rd").textContent="Attempt "+round;$("jm").textContent="Back’s jealousy: 0% 💚";
+  st("it’s complicated 💞");
+  if(round>1)talk(B,"I’m back! Don’t go near her. 👀",3000);
+}
+const jeal=["Don’t you dare look at her! 😒","I said STAY AWAY from Login! 😤","You ignored me… you’ll regret this later. Bye. 😡"];
+const hurt=["Hey! Rude! 😵","Stop shoving me, Back! 😖","Ow… that really hurt. 🥲"];
+
+function puff(x,y){const o=document.createElement("div");o.className="puff";o.textContent="💨";o.style.left=x+"px";o.style.top=y+"px";stage.appendChild(o);setTimeout(()=>o.remove(),650)}
+function flee(msg){
+  if(pushing||tired||B.classList.contains("out"))return;
+  const now=Date.now();if(now-lastFlee<380)return;lastFlee=now;
+  const s=stage.getBoundingClientRect(),W=s.width,H=s.height,bw=B.offsetWidth,bh=B.offsetHeight;
+  const lx=L.x+L.offsetWidth/2,ly=L.y+L.offsetHeight/2;
+  let bx=B.x,by=B.y,bd=-1e9;
+  for(let k=0;k<20;k++){
+    const x=20+Math.random()*(W-bw-40),y=90+Math.random()*(H-bh-130);
+    const dc=Math.hypot(s.left+x+bw/2-mx,s.top+y+bh/2-my),dl=Math.hypot(x+bw/2-lx,y+bh/2-ly);
+    const sc=dc-(dl<150?400:0);
+    if(sc>bd){bd=sc;bx=x;by=y}
+  }
+  puff(B.x,B.y);
+  B.classList.add("fast","scared");pos(B,bx,by);
+  setTimeout(()=>B.classList.remove("fast","scared"),220);
+  if(msg)talk(B,msg,1800);
+  beep(700,.08,"triangle",.05,1000);
+}
+function scramble(){
+  talk(L,"My digits!! Back scrambled them! 😱",2200);let n=0;
+  const iv=setInterval(()=>{document.querySelectorAll(".d").forEach((x,i)=>{d[i]=Math.floor(Math.random()*10);x.textContent=d[i]});if(++n>10)clearInterval(iv)},80);
+}
+function push(){
+  if(state!=="chase"||cool)return;
+  if(tired){cool=true;setTimeout(()=>cool=false,2500);talk(L,"Psst… Back’s the real one. Right‑click him. 😘",2200);return}
+  cool=true;setTimeout(()=>cool=false,1000);
+  const i=pushes++;$("jm").textContent="Back’s jealousy: "+Math.round(pushes/3*100)+"% 💚";
+  B.classList.add("mad","fast");L.classList.add("scared");L.style.pointerEvents="none";pushing=true;
+  talk(B,jeal[i],i<2?2200:3200);
+  pos(B,L.x>100?L.x-85:L.x+L.offsetWidth+8,L.y);
+  setTimeout(()=>{
+    const s=stage.getBoundingClientRect(),W=s.width,H=s.height;
+    let bx=40,by=90,bd=-1;
+    for(let k=0;k<18;k++){
+      const x=40+Math.random()*(W-L.offsetWidth-80),y=90+Math.random()*(H-L.offsetHeight-104);
+      const dd=Math.hypot(s.left+x+L.offsetWidth/2-mx,s.top+y+L.offsetHeight/2-my);
+      if(dd>bd){bd=dd;bx=x;by=y}
+    }
+    B.classList.remove("fast");
+    pos(L,bx,by,i%2?-360:360);
+    pos(B,bx>100?bx-85:bx+L.offsetWidth+8,by);
+    talk(L,hurt[i],2200);bonk(L.x,L.y);
+  },200);
+  setTimeout(()=>{
+    L.style.pointerEvents="";L.classList.remove("scared");pushing=false;
+    if(i<2){B.classList.remove("mad");pos(B,36,160)}
+    else{
+      state="leaving";scramble();
+      setTimeout(()=>{B.classList.add("out");state="sad";st("Back left the chat 💔");talk(L,"Back…? Back?? 🥺",3200)},2000);
+    }
+  },1000);
+}
+
+document.addEventListener("mousemove",e=>{
+  mx=e.clientX;my=e.clientY;
+  lastMove=Date.now();if(Date.now()-lastSp>70){lastSp=Date.now();const s=document.createElement("i");s.className="spark";s.textContent=["💖","✨","💗"][Math.floor(Math.random()*3)];s.style.left=mx+8+"px";s.style.top=my+8+"px";document.body.appendChild(s);setTimeout(()=>s.remove(),900)}
+  document.querySelectorAll(".eyes i").forEach(i=>{
+    const r=i.getBoundingClientRect(),a=Math.atan2(my-(r.top+7),mx-(r.left+7));
+    i.firstChild.style.transform="translate("+Math.cos(a)*3+"px,"+Math.sin(a)*3+"px)";
+  });
+  if(state!=="chase")return;
+  const r=L.getBoundingClientRect();
+  if(Math.hypot(mx-(r.left+r.width/2),my-(r.top+r.height/2))<115){push();return}
+  if(!tired&&!pushing&&!B.classList.contains("out")){const q=B.getBoundingClientRect();if(Math.hypot(mx-(q.left+q.width/2),my-(q.top+q.height/2))<125)flee(Math.random()<.25?["Too slow! 😜","Nope! 💨","Catch me if you can! 😝"][Math.floor(Math.random()*3)]:"")}
+});
+
+function cry(){
+  state="crying";st("Login is crying 😭");
+  L.classList.add("sad");
+  const bub=L.querySelector(".bub");bub.classList.add("dn");
+  L.querySelector(".lbl").textContent="😭";
+  const r=L.getBoundingClientRect(),H=innerHeight,T=6500,y0=r.top,bh=r.height;
+  const top0=parseFloat(getComputedStyle(document.documentElement).paddingTop)||0;
+  L.style.cssText="position:fixed;transition:none;z-index:50;left:"+r.left+"px;top:"+y0+"px";
+  const cl=[[0,"Why does everyone leave me? sniff… 😭"],[.3,"Now I’m crying even harder… 💧"],[.65,"Glub glub… I’m drowning in my feelings!"],[1,"I’m all out of tears. …Try again? 🥺"]];
+  let ci=0,last=0,lastFish=0;const t0=performance.now();
+  (function f(t){
+    const p=Math.min(1,(t-t0)/T);
+    water.style.height=p*H+"px";
+    st("tears "+Math.round(p*100)+"% full 😭");
+    const surf=H-p*H;
+    let y=Math.max(top0+10,Math.min(y0,surf-bh+14));
+    if(surf-bh+14<y0)y+=Math.sin(t/180)*4;
+    L.style.top=y+"px";
+    if(ci<cl.length&&p>=cl[ci][0]){talk(L,cl[ci][1],0);ci++}
+    if(p>.15&&t-lastFish>650){lastFish=t;fish(surf)}
+    if(t-last>110){
+      last=t;if(Math.random()<.35)beep(500-p*300,.25,"sine",.05,300-p*200);
+      L.querySelectorAll(".eyes i").forEach(i=>{
+        const e=i.getBoundingClientRect(),o=document.createElement("div");
+        o.className="drop";o.style.left=e.left+3+"px";o.style.top=e.top+12+"px";
+        document.body.appendChild(o);setTimeout(()=>o.remove(),750);
+      });
+    }
+    if(p<1)requestAnimationFrame(f);
+    else{L.querySelector(".lbl").textContent="Try again";state="full";st("single and soggy 🌊")}
+  })(t0);
+}
+function drain(){
+  state="draining";talk(L,"Phew… let’s go again! 💪",1200);
+  const H=innerHeight,s=performance.now();
+  (function g(t){
+    const q=Math.min(1,(t-s)/1100);
+    water.style.height=(1-q)*H+"px";
+    if(q<1)requestAnimationFrame(g);
+    else{round++;d.fill(0);document.querySelectorAll(".d").forEach(x=>x.textContent="0");startRound()}
+  })(s);
+}
+const face='<span class="eyes"><i><b></b></i><i><b></b></i></span><span class="mouth"></span>';
+function gotMe(){
+  state="won";confetti();[523,659,784,1047].forEach((f,k)=>setTimeout(()=>beep(f,.2,"triangle",.08),k*120));
+  $("view").innerHTML='<div class="won"><div class="ch back static"><div class="bub on">You chased me down. Okay, I’m impressed. 😎</div><button class="btn">'+face+'<span>Back</span></button></div>'+
+   '<h2>You got me! 💚</h2><p>I was the real login all along. Here’s your Wi‑Fi login.</p>'+
+   '<div class="ch login static" style="margin:6px 0 0" data-rc="connect"><button class="btn go">Login to Wi‑Fi</button></div></div>';
+}
+function connect(){
+  $("view").innerHTML='<div class="won"><svg viewBox="0 0 48 48"><g fill="none" stroke="#34c47c" stroke-width="4" stroke-linecap="round"><path d="M5 17a28 28 0 0 1 38 0"/><path d="M12 25a18 18 0 0 1 24 0"/><path d="M19 33a8 8 0 0 1 10 0"/></g><circle cx="24" cy="40" r="3.5" fill="#34c47c"/></svg>'+
+   '<h2>You’re online 🎉</h2><p>Hostel_Block_B_5G</p><p>Speed: 0.3 Mbps, shared with 400 hearts 🐌</p>'+
+   '<div class="ch back static" style="margin:6px 0 0" data-rc="bye"><button class="btn go">Disconnect</button></div></div>';
+}
+const idleB=["I’m not jealous. I’m just standing here. 🙄","Login is overrated, you know. 💅","Psst… I’m the better button. 😏","Don’t look at her. Look at me. 👀","Fun fact: I tire out if you chase me non‑stop. Not that you would. 😏"];
+const idleL=["Psst… press me, I dare you. 😘","Back is so clingy, ugh. 🙄","I’m very clickable, just saying. ✨","Tick tock, hostel Wi‑Fi is waiting! ⏳"];
+setInterval(()=>{
+  if(!L.isConnected)return;
+  if(state==="chase"){if(Math.random()<.5)talk(B,idleB[Math.floor(Math.random()*5)],2600);else talk(L,idleL[Math.floor(Math.random()*4)],2600)}
+  else if(state==="sad")talk(L,["So… just us now? 👀","Ahem. I’m right here. Click me. 🥺","Back’s gone. Not that I’m glad. 😇"][Math.floor(Math.random()*3)],2600);
+},6000);
+document.addEventListener("visibilitychange",()=>{document.title=document.hidden?"Come back… I miss you 🥺":"Hostel Wi‑Fi"});
+$("ttl").innerHTML=Array.from("Hostel Wi‑Fi").map((c,i)=>'<span style="animation-delay:'+i*.08+'s">'+(c===" "?"&nbsp;":c)+"</span>").join("");
+setInterval(()=>{
+  if(state!=="chase"||tired||B.classList.contains("out")||pushing)return;
+  const now=Date.now(),idle=now-lastMove,r=B.getBoundingClientRect();
+  const dist=Math.hypot(mx-(r.left+r.width/2),my-(r.top+r.height/2));
+  if(idle<400&&dist<300)chase+=100;
+  else if(idle>1200||dist>450){if(chase>4000)talk(B,"Phew… lost you. 😌",2000);chase=0;milestone=0}
+  $("sf").style.width=Math.max(0,100-chase/CHASE_MS*100)+"%";
+  if(chase>=CHASE_MS*.33&&milestone<1){milestone=1;talk(B,"Wait, are you serious?? 😳",2200)}
+  if(chase>=CHASE_MS*.66&&milestone<2){milestone=2;talk(B,"I’m getting tired… 😮‍💨",2200)}
+  if(chase>=CHASE_MS){
+    tired=true;B.classList.remove("mad");B.classList.add("tired");
+    talk(B,"I… can’t… run… anymore. 😮‍💨 Fine. Right‑click me.",5000);st("Back is exhausted 🥵");beep(300,.5,"sine",.07,120);
+  }
+},100);
+startRound();
+</script>
+</body>
+</html>
